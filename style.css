@@ -79,11 +79,6 @@ h3 {
   margin: 0;
 }
 
-.discount,
-.soldout {
-  color: red;
-}
-
 .product {
   position: relative;
 }
