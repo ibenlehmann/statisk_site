@@ -21,11 +21,11 @@ function show(data) {
             <div class="produkt_info">
                 <h3> ${data.productdisplayname} </h3>
                 <p> ${data.brandname} </p>
-                <p class="price"> ${data.price} </p>
+                <p class="price"> ${data.price} kr.</p>
                 <a href="#">
                     <button>Læg i kurv</button>
                 </a>
-                <p>På lager</p>
+                ${data.soldout >= 1 ? `<p class="lagerstatus">Lagerstatus: ${data.soldout} på lager</p>` : `<p class="soldout">Ikke på lager</p>`}
             </div>
         </div>
   `;

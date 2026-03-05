@@ -1,6 +1,6 @@
 /** Forside **/
 html {
-  background-color: #e3cecc;
+  background-color: #ffff;
 }
 .kategorier_grid {
   margin: 80px 200px;
@@ -11,16 +11,16 @@ html {
 }
 
 .kategorier_link {
-  background-color: #bca3ab;
+  background-color: #c596ac;
   text-align: center;
   padding: 50px 0;
   border-radius: 20px;
   text-decoration: none;
-  color: white;
+  color: black;
   font-size: 1.3rem;
 }
 .kategorier_link:hover {
-  background-color: #9e868d;
+  background-color: #9f6982;
 }
 h1 {
   text-align: center;
@@ -29,11 +29,6 @@ h1 {
 }
 
 /** productlist site **/
-img {
-  width: 100%;
-  aspect-ratio: 9/12;
-  object-fit: cover;
-}
 
 .container {
   max-width: 1200px;
@@ -43,7 +38,7 @@ img {
 .product-gallery {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  grid-template-rows: repeat(6, auto);
+  grid-template-rows: repeat(5, auto);
   gap: 30px;
 }
 
@@ -51,14 +46,62 @@ img {
   display: grid;
   grid-template-rows: subgrid;
   grid-row: span 6;
-  background-color: #bca3ab;
+  background-color: #c596ac;
   padding: 20px;
 }
 
+.product img {
+  grid-row: 1;
+  grid-column: 1;
+  width: 100%;
+  aspect-ratio: 9/12;
+  object-fit: cover;
+}
+
+.deal {
+  grid-row: 1;
+  grid-column: 1;
+  justify-self: start;
+  align-self: start;
+  background-color: yellow;
+  padding: 10px 10px;
+  font-weight: bold;
+  z-index: 1;
+}
+
+.udsolgt {
+  grid-row: 1;
+  grid-column: 1;
+  justify-self: end;
+  align-self: start;
+  background-color: red;
+  color: white;
+  padding: 10px 10px;
+  font-weight: bold;
+  z-index: 1;
+}
+
+/*********** Manuelt placeret alle rækker for at give alt en fast række, 
+for at undgå at række-strukturen bliver forskellig afhængigt af indholdet.  *********/
+.product h3 {
+  grid-row: 2;
+}
+
+.product p:nth-of-type(1) {
+  grid-row: 3;
+}
+
+.product .price {
+  grid-row: 4;
+}
+
+.product a {
+  grid-row: 5;
+}
+
 button {
-  background-color: #9e868d;
+  background-color: #834f68;
   font-family: "Montserrat", sans-serif;
-  font-optical-sizing: auto;
   font-style: normal;
   color: white;
   border: none;
@@ -68,7 +111,7 @@ button {
 }
 
 button:hover {
-  background-color: #877278;
+  background-color: #bca5af;
 }
 
 p {
@@ -79,29 +122,14 @@ h3 {
   margin: 0;
 }
 
-.product {
-  position: relative;
+.filter_knapper {
+  display: flex;
+  gap: 20px;
+  margin: 0 100px;
+  justify-self: center;
+  margin-top: 30px;
+  margin-bottom: 80px;
 }
-
-.deal {
-  position: absolute;
-  top: 25px;
-  left: 20px;
-  background-color: yellow;
-  padding: 5px 10px;
-  font-weight: bold;
-  font-size: 15px;
-}
-.udsolgt {
-  position: absolute;
-  top: 55px;
-  left: 20px;
-  background-color: red;
-  padding: 5px 10px;
-  font-weight: bold;
-  font-size: 15px;
-}
-
 @media (max-width: 1260px) {
   main {
     margin: 0 20px;
@@ -114,7 +142,7 @@ h3 {
 /** produkt site **/
 .produkt_grid {
   padding: 20px;
-  background-color: #bca3ab;
+  background-color: #c596ac;
 }
 .produkt_grid p {
   margin: 10px 0;
@@ -128,7 +156,22 @@ h3 {
   margin-top: 30px;
 }
 
-@media (min-width: 600px) {
+.produkt_grid img {
+  width: 100%;
+  display: block;
+}
+
+.lagerstatus {
+  color: #506b4b;
+  font-size: 0.9rem;
+}
+
+.soldout {
+  color: #ae2929;
+  font-size: 0.9rem;
+}
+
+@media (min-width: 700px) {
   .produkt_grid {
     display: grid;
     grid-template-columns: 1fr 1fr;

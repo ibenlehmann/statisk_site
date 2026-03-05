@@ -8,9 +8,12 @@ const listURL = `https://kea-alt-del.dk/t7/api/products?category=${mycategory}`;
 const listContainer = document.querySelector(".product-gallery");
 
 function getProducts() {
-  fetch(listURL).then((res) =>
-    res.json().then((products) => showProducts(products)),
-  );
+  fetch(listURL)
+    .then((res) => res.json())
+    .then((products) => {
+      allProducts = products;
+      showProducts(allProducts);
+    });
 }
 
 function showProducts(products) {
@@ -20,15 +23,15 @@ function showProducts(products) {
   // products er et array af objekter
   products.forEach((product) => {
     listContainer.innerHTML += `
-
         <article class="product">
-            <span class="udsolgt">Udsolgt</span>
-            <span class="deal">Tilbud</span>
+        
+            <span class="${product.soldout < 1 ? "udsolgt" : ""}">${product.soldout < 1 ? `<p>Udsolgt</p>` : ""}</span>
+            <span class="${product.discount > 0 ? "deal" : ""}">${product.discount > 0 ? `<p>Tilbud ${product.discount} % </p>` : ""}</span>
+
             <img src="https://kea-alt-del.dk/t7/images/webp/640/${product.id}.webp" alt="Produkt 1" />
             <h3>${product.productdisplayname}</h3>
             <p>${product.brandname}</p>
             <p class="price">${product.price} kr.</p>
-            <p></p>
             <a href="product.html?id=${product.id}">
                 <button>Læs mere</button>
              </a>
@@ -36,5 +39,35 @@ function showProducts(products) {
     `;
   });
 }
+
+//// knap sorter efter pris ////
+const sortByPriceBtn = document.querySelector("#sortByPriceBtn");
+
+let allProducts = [];
+
+function sortByPriceAsc() {
+  const sorted = [...allProducts].sort((a, b) => a.price - b.price);
+  showProducts(sorted);
+}
+
+sortByPriceBtn.addEventListener("click", sortByPriceAsc);
+
+///// filtering knapper ///////
+const filterWomenBtn = document.querySelector("#filterWomenBtn");
+const filterMenBtn = document.querySelector("#filterMenBtn");
+const showAllBtn = document.querySelector("#showAllBtn");
+
+function filterByGender(targetGender) {
+  const filtered = allProducts.filter(
+    (product) =>
+      (product.gender || "").toLowerCase() === targetGender.toLowerCase(),
+  );
+
+  showProducts(filtered);
+}
+
+filterWomenBtn.addEventListener("click", () => filterByGender("Women"));
+filterMenBtn.addEventListener("click", () => filterByGender("Men"));
+showAllBtn.addEventListener("click", () => showProducts(allProducts));
 
 getProducts();
